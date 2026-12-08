@@ -15,6 +15,7 @@ import org.springframework.http.ResponseEntity
 import org.springframework.http.converter.HttpMessageNotReadableException
 import org.springframework.security.access.AccessDeniedException
 import org.springframework.security.core.AuthenticationException
+import org.springframework.web.HttpRequestMethodNotSupportedException
 import org.springframework.web.bind.annotation.ExceptionHandler
 import org.springframework.web.bind.annotation.RestControllerAdvice
 import org.springframework.web.context.request.async.AsyncRequestNotUsableException
@@ -168,5 +169,14 @@ class ApiExceptionHandler(
     fun handleNoResourceFoundException(request: HttpServletRequest): ResponseEntity<Ressurs<Nothing>> {
         logger.info("Fant ikke ressurs for request=${request.requestURI}")
         return ResponseEntity.status(HttpStatus.NOT_FOUND).build()
+    }
+
+    @ExceptionHandler(HttpRequestMethodNotSupportedException::class)
+    fun handleHttpRequestMethodNotSupportedException(
+        e: HttpRequestMethodNotSupportedException,
+        request: HttpServletRequest,
+    ): ResponseEntity<Any> {
+        logger.info("Metoden ${request.method} støttes ikke for request=${request.requestURI}")
+        return ResponseEntity.status(HttpStatus.METHOD_NOT_ALLOWED).headers(e.headers).build()
     }
 }
