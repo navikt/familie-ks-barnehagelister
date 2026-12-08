@@ -23,6 +23,7 @@ import org.springframework.test.web.servlet.MvcResult
 import org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get
 import org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post
 import org.springframework.test.web.servlet.result.MockMvcResultMatchers.content
+import org.springframework.test.web.servlet.result.MockMvcResultMatchers.header
 import org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath
 import org.springframework.test.web.servlet.result.MockMvcResultMatchers.status
 import java.nio.charset.Charset
@@ -43,6 +44,14 @@ class BarnehagelisteControllerIntegrasjonTest {
             .andExpect(status().isOk)
             .andExpect(content().contentType("application/json;charset=UTF-8"))
             .andExpect(content().json("\"OK\""))
+    }
+
+    @Test
+    fun `POST mot swagger-siden skal returnere 405`() {
+        this.mockMvc
+            .perform(post("/swagger-ui.html"))
+            .andExpect(status().isMethodNotAllowed)
+            .andExpect(header().string("Allow", "GET"))
     }
 
     @Test
