@@ -22,8 +22,8 @@
         <java.version>25</java.version>
         <jvmTarget>25</jvmTarget>
         <kotlin.version>2.4.21</kotlin.version>
-        <kontrakter.version>4.0_20261130085732_6191abd</kontrakter.version>
-        <felles.version>4.20261127164752_2baa611</felles.version>
+        <kontrakter.version>4.0_20261206141713_20ad168</kontrakter.version>
+        <felles.version>4.20261204101615_9511bdb</felles.version>
         <springdoc.version>3.2.1</springdoc.version>
         <mock-oauth2-server.version>7.0.1</mock-oauth2-server.version>
     </properties>
@@ -194,7 +194,7 @@
         <dependency>
             <groupId>org.postgresql</groupId>
             <artifactId>postgresql</artifactId>
-            <version>42.7.14</version>
+            <version>42.7.15</version>
         </dependency>
         <dependency>
             <groupId>org.springframework.boot</groupId>
