@@ -25,7 +25,7 @@
         <kontrakter.version>4.0_20261206141713_20ad168</kontrakter.version>
         <felles.version>4.20261204101615_9511bdb</felles.version>
         <springdoc.version>3.2.1</springdoc.version>
-        <mock-oauth2-server.version>7.0.1</mock-oauth2-server.version>
+        <mock-oauth2-server.version>7.0.2</mock-oauth2-server.version>
     </properties>
 
     <dependencyManagement>
@@ -173,7 +173,7 @@
         <dependency>
             <groupId>io.mockk</groupId>
             <artifactId>mockk-jvm</artifactId>
-            <version>1.14.12</version>
+            <version>1.14.13</version>
             <scope>test</scope>
         </dependency>
         <dependency>

@@ -17,8 +17,8 @@ import no.nav.familie.ks.barnehagelister.testdata.FormV1RequestDtoTestData.Compa
 import no.nav.familie.prosessering.internal.TaskService
 import org.assertj.core.api.Assertions.assertThat
 import org.junit.jupiter.api.Test
-import org.springframework.data.repository.findByIdOrNull
 import java.time.LocalDate
+import java.util.Optional
 import java.util.UUID
 
 class PeriodeOverlappValideringTaskTest {
@@ -50,7 +50,7 @@ class PeriodeOverlappValideringTaskTest {
                 leverandorOrgNr = "123456789",
                 kommuneOrgNr = "123456789",
             )
-        every { mockBarnehagelisteRepository.findByIdOrNull(barnehagelisteId) } returns barnehageliste
+        every { mockBarnehagelisteRepository.findById(barnehagelisteId) } returns Optional.of(barnehageliste)
         // Act
         periodeOverlappValideringTask.doTask(
             PeriodeOverlappValideringTask.opprettTask(
@@ -95,7 +95,7 @@ class PeriodeOverlappValideringTaskTest {
                 leverandorOrgNr = "123456789",
                 kommuneOrgNr = "123456789",
             )
-        every { mockBarnehagelisteRepository.findByIdOrNull(barnehagelisteId) } returns barnehageliste
+        every { mockBarnehagelisteRepository.findById(barnehagelisteId) } returns Optional.of(barnehageliste)
 
         val slot = slot<List<BarnehagelisteValideringsfeil>>()
         every { mockBarnehagelisteValideringsfeilRepository.insertAll(capture(slot)) } answers { slot.captured }
@@ -161,7 +161,7 @@ class PeriodeOverlappValideringTaskTest {
                 leverandorOrgNr = "123456789",
                 kommuneOrgNr = "123456789",
             )
-        every { mockBarnehagelisteRepository.findByIdOrNull(barnehagelisteId) } returns barnehageliste
+        every { mockBarnehagelisteRepository.findById(barnehagelisteId) } returns Optional.of(barnehageliste)
 
         val slot = slot<List<BarnehagelisteValideringsfeil>>()
         every { mockBarnehagelisteValideringsfeilRepository.insertAll(capture(slot)) } answers { slot.captured }

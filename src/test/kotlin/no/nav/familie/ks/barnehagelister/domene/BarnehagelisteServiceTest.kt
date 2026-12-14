@@ -14,7 +14,7 @@ import no.nav.familie.prosessering.internal.TaskService
 import org.assertj.core.api.Assertions.assertThat
 import org.junit.jupiter.api.Nested
 import org.junit.jupiter.api.Test
-import org.springframework.data.repository.findByIdOrNull
+import java.util.Optional
 import java.util.UUID
 
 class BarnehagelisteServiceTest {
@@ -56,7 +56,7 @@ class BarnehagelisteServiceTest {
                     kommuneOrgNr = "123456789",
                 )
 
-            every { mockBarnehagelisteRepository.findByIdOrNull(uuid) } returns lagretBarnehageliste
+            every { mockBarnehagelisteRepository.findById(uuid) } returns Optional.of(lagretBarnehageliste)
             every { mockBarnehagelisteValideringsfeilRepository.findByBarnehagelisteId(uuid) } returns emptyList()
 
             // Act
@@ -68,7 +68,7 @@ class BarnehagelisteServiceTest {
                 )
 
             // Assert
-            verify(exactly = 1) { mockBarnehagelisteRepository.findByIdOrNull(uuid) }
+            verify(exactly = 1) { mockBarnehagelisteRepository.findById(uuid) }
             assertThat(barnehageliste.barnehageliste).isEqualTo(lagretBarnehageliste)
         }
 
@@ -84,7 +84,7 @@ class BarnehagelisteServiceTest {
                     listInformation = mockk(),
                 )
 
-            every { mockBarnehagelisteRepository.findByIdOrNull(uuid) } returns null
+            every { mockBarnehagelisteRepository.findById(uuid) } returns Optional.empty()
             every { mockBarnehagelisteRepository.insert(any()) } returnsArgument 0
             every { mockTaskService.save(any()) } returnsArgument 0
             every { mockBarnehagelisteValideringsfeilRepository.findByBarnehagelisteId(uuid) } returns emptyList()
@@ -99,7 +99,7 @@ class BarnehagelisteServiceTest {
 
             // Assert
             val barnehageliste = barnehagelisteMedValideringsfeil.barnehageliste!!
-            verify(exactly = 1) { mockBarnehagelisteRepository.findByIdOrNull(uuid) }
+            verify(exactly = 1) { mockBarnehagelisteRepository.findById(uuid) }
             verify { mockBarnehagelisteRepository.insert(barnehageliste) }
             verify(exactly = 1) { mockTaskService.save(any()) }
 
@@ -117,13 +117,13 @@ class BarnehagelisteServiceTest {
 
             val lagretBarnehageliste = mockk<Barnehageliste>()
 
-            every { mockBarnehagelisteRepository.findByIdOrNull(uuid) } returns lagretBarnehageliste
+            every { mockBarnehagelisteRepository.findById(uuid) } returns Optional.of(lagretBarnehageliste)
 
             // Act
             val barnehageliste = barnehagelisteService.hentBarnehageliste(uuid)
 
             // Assert
-            verify(exactly = 1) { mockBarnehagelisteRepository.findByIdOrNull(uuid) }
+            verify(exactly = 1) { mockBarnehagelisteRepository.findById(uuid) }
             assertThat(barnehageliste).isEqualTo(lagretBarnehageliste)
         }
 
@@ -132,13 +132,13 @@ class BarnehagelisteServiceTest {
             // Arrange
             val uuid = UUID.randomUUID()
 
-            every { mockBarnehagelisteRepository.findByIdOrNull(uuid) } returns null
+            every { mockBarnehagelisteRepository.findById(uuid) } returns Optional.empty()
 
             // Act
             val barnehageliste = barnehagelisteService.hentBarnehageliste(uuid)
 
             // Assert
-            verify(exactly = 1) { mockBarnehagelisteRepository.findByIdOrNull(uuid) }
+            verify(exactly = 1) { mockBarnehagelisteRepository.findById(uuid) }
             assertThat(barnehageliste).isNull()
         }
     }
