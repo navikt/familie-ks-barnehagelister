@@ -18,7 +18,7 @@ import org.assertj.core.api.Assertions.assertThat
 import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.assertThrows
-import org.springframework.data.repository.findByIdOrNull
+import java.util.Optional
 import java.util.UUID
 
 class SendBarnehagebarnTilKsTaskTest {
@@ -60,7 +60,7 @@ class SendBarnehagebarnTilKsTaskTest {
         val barnehagebarn =
             FormV1RequestDtoTestData.lagTilhørendeBarnehagebarn(barnehagelisteId)
 
-        every { barnehagebarnRepository.findByIdOrNull(barnehagebarn.id) } returns barnehagebarn
+        every { barnehagebarnRepository.findById(barnehagebarn.id) } returns Optional.of(barnehagebarn)
         every { barnehagelisteService.hentBarnehageliste(barnehagelisteId) } returns barnehageliste
 
         val sendBarnehagelisteTask =
@@ -96,7 +96,7 @@ class SendBarnehagebarnTilKsTaskTest {
         val barnehagebarn =
             FormV1RequestDtoTestData.lagTilhørendeBarnehagebarn(barnehagelisteId)
 
-        every { barnehagebarnRepository.findByIdOrNull(barnehagebarn.id) } returns barnehagebarn
+        every { barnehagebarnRepository.findById(barnehagebarn.id) } returns Optional.of(barnehagebarn)
         every { barnehagelisteService.hentBarnehageliste(barnehagelisteId) } returns barnehageliste
 
         val sendBarnehagelisteTask =
