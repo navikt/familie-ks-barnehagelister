@@ -1,5 +1,5 @@
 # Final image
-FROM europe-north1-docker.pkg.dev/cgr-nav/pull-through/nav.no/jre:openjdk-25@sha256:2d728f98da1c234b433714f712f90765c4461f4f00f7d2afb07fc2b3fefcb245
+FROM europe-north1-docker.pkg.dev/cgr-nav/pull-through/nav.no/jre:openjdk-25@sha256:03f373b9fadc8a6a6ff8d501dab0e2dc86e61c3f35aeccc71d733621582e887b
 COPY --chown=nonroot:nonroot ./target/familie-ks-barnehagelister.jar /app/app.jar
 WORKDIR /app
 
