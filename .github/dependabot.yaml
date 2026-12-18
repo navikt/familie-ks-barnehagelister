@@ -18,6 +18,12 @@ updates:
     open-pull-requests-limit: 10
     registries:
       - github
+    ignore:
+      # Bli på Kotlin 2.4.x til CodeQL støtter Kotlin 2.5 (github/codeql#23167). Fjern regelen når støtten er på plass.
+      - dependency-name: "org.jetbrains.kotlin:*"
+        update-types:
+          - "version-update:semver-major"
+          - "version-update:semver-minor"
     groups:
       interne-avhengigheter:
         patterns:
