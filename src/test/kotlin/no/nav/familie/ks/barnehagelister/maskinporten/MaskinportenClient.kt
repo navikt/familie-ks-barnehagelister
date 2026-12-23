@@ -9,12 +9,9 @@ import com.nimbusds.jose.crypto.RSASSASigner
 import com.nimbusds.jose.jwk.RSAKey
 import com.nimbusds.jwt.JWTClaimsSet
 import com.nimbusds.jwt.SignedJWT
-import org.springframework.http.HttpEntity
-import org.springframework.http.HttpHeaders
-import org.springframework.http.HttpMethod
 import org.springframework.http.MediaType
 import org.springframework.util.LinkedMultiValueMap
-import org.springframework.web.client.RestTemplate
+import org.springframework.web.client.RestClient
 import java.time.Instant
 import java.util.Date
 
@@ -30,7 +27,7 @@ fun main() {
 }
 
 class MaskinportenClient {
-    private val restTemplate = RestTemplate()
+    private val restClient = RestClient.create()
 
     private fun createSignedJWT(
         rsaJwk: RSAKey,
@@ -67,20 +64,17 @@ class MaskinportenClient {
                 .claim(SCOPE, scope)
                 .build()
         val signedJWT = createSignedJWT(rsaKey, jwtClaimsSet)
-        val headers = HttpHeaders()
-        headers.contentType = MediaType.APPLICATION_FORM_URLENCODED
-        val requestBody = LinkedMultiValueMap<Any, Any>()
+        val requestBody = LinkedMultiValueMap<String, String>()
         requestBody.add("grant_type", GRANT_TYPE_VALUE)
         requestBody.add("assertion", signedJWT.serialize())
-        val httpEntity = HttpEntity(requestBody, headers)
         val json =
-            restTemplate
-                .exchange(
-                    TOKEN_ENDPOINT,
-                    HttpMethod.POST,
-                    httpEntity,
-                    String::class.java,
-                ).body!!
+            restClient
+                .post()
+                .uri(TOKEN_ENDPOINT)
+                .contentType(MediaType.APPLICATION_FORM_URLENCODED)
+                .body(requestBody)
+                .retrieve()
+                .body(String::class.java)!!
 
         return json
     }
