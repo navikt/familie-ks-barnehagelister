@@ -11,12 +11,12 @@ class JsonValideringsfeilException(
     description = "Information about JSON validation errors",
 )
 data class JsonValideringsfeilInfo(
-    @Schema(
+    @field:Schema(
         description = "Which field has validation errors. If the info is unknown, then the field is set to missing",
         example = "kindergartens[0].navn",
     )
     val parameter: String,
-    @Schema(
+    @field:Schema(
         description = "Details about the validation error. If no more information is available, the field is set to missing",
         example = "must not be blank",
     )
