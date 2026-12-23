@@ -12,7 +12,7 @@ class FormV1RequestDtoTest {
         val gyldigRequest = FormV1RequestDtoTestData.lagRequest()
 
         // Act
-        val barnehageBarnKS = gyldigRequest.mapTilBarnehagebarn()!!.first()
+        val barnehageBarnKS = gyldigRequest.mapTilBarnehagebarn().first()
 
         // Assert
         val forventetBarnehageBarnKS = FormV1RequestDtoTestData.lagTilhørendeBarnehagebarn()

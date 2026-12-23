@@ -36,7 +36,7 @@ fun hentSupplierId(): String? {
 }
 
 fun hentClaims(): Jwt? {
-    val authentication = SecurityContextHolder.getContext()?.authentication
+    val authentication = SecurityContextHolder.getContext().authentication
     return (authentication as? JwtAuthenticationToken)?.token
 }
 

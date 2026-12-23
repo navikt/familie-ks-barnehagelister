@@ -83,7 +83,7 @@ class SecurityConfig(
                 emptyList()
             }
 
-        private fun hentJwt() = (SecurityContextHolder.getContext()?.authentication as? JwtAuthenticationToken)?.token
+        private fun hentJwt() = (SecurityContextHolder.getContext().authentication as? JwtAuthenticationToken)?.token
     }
 
     @Bean

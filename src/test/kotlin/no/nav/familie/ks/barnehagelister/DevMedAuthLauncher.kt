@@ -41,6 +41,6 @@ private fun settClientIdOgSecret() {
         .readLine()
         .split(";")
         .map { it.split("=") }
-        .map { System.setProperty(it[0], it[1]) }
+        .forEach { System.setProperty(it[0], it[1]) }
     inputStream.close()
 }

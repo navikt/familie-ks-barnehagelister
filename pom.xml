@@ -21,7 +21,8 @@
         <changelist>-SNAPSHOT</changelist>
         <java.version>25</java.version>
         <jvmTarget>25</jvmTarget>
-        <kotlin.version>2.5.0</kotlin.version>
+        <!-- Holdes på 2.4.x til CodeQL støtter Kotlin 2.5 (github/codeql#23167). Se ignore i .github/dependabot.yaml. -->
+        <kotlin.version>2.4.21</kotlin.version>
         <kontrakter.version>4.0_20261206141713_20ad168</kontrakter.version>
         <felles.version>4.20261204101615_9511bdb</felles.version>
         <springdoc.version>3.2.1</springdoc.version>
