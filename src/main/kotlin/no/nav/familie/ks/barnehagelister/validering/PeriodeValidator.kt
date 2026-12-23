@@ -7,7 +7,8 @@ fun List<Barnehagebarn>.validerIngenOverlapp(feilmelding: String = "Feil med tid
     this
         .sortedBy { it.fom }
         .map { Pair(it.fom, it.tom?.plusDays(1) ?: LocalDate.MAX) }
-        .zipWithNext { a, b ->
+        .zipWithNext()
+        .forEach { (a, b) ->
             if (a.second.isAfter(b.first)) {
                 error(message = feilmelding)
             }
